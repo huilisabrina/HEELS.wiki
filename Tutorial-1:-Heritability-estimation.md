@@ -74,7 +74,7 @@ and specify `--ld_fp` to be the file path to the in-sample LD matrix. `--ld_snp_
 
 ### `HEELS` output
 
-Letting `[TAG]` and `[DIR]` denote the components of the `--out` option above, running `mtag` should have produced five files in your current directory:
+Letting `[TAG]` and `[DIR]` denote the components of the `--out` option above, running `HEELS` should have produced four files in your current directory:
 
 * `[TAG].log` timestamps the different steps taken by `run_HEELS.py`. Will also record the errors in case the program does not run successfully. 
 * `[TAG].txt` stores the estimated variance components.
