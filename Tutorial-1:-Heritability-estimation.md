@@ -79,7 +79,12 @@ Letting `[TAG]` and `[DIR]` denote the components of the `--out` option above, r
 * `[TAG].txt` stores the estimated variance components.
 * `[TAG]_se.txt` stores the estimated standard errors of the variance components as well as heritability (with the delta method applied).
 
-### Reading the log file
+#### Results files
+If HEELS runs successfully, you will see a new file in the specified output directory `[TAG].txt`, which contains the estimates of the variance components. One can use the estimates of genetic variance ($\sigma_g^2$) and residual variance ($\sigma_e^2$) to back out SNP-heritability as $\sigma_g^2 / (\sigma_g^2 + \sigma_e^2)$. The first column corresponds to an index value (specified by `--pheno_index`) which is useful for simulation studies. 
+
+If the `--calc_var` flag is specified, HEELS will also compute the standard error of the estimates and save them in the `[TAG]_se.txt` file. We report both the analytical standard errors on the variance component estimators and the standard error on the heritability estimator. 
+
+#### Log file
 The header of the log file lists all the flags passed to `run_HEELS.py`: 
 
 ```
@@ -144,7 +149,4 @@ If the input files are read in correctly, HEELS will move on to run the iterativ
 
 By default, we set the stopping criterion of the iterative procedure to be either 1) the change of log-L is less than 1e-4 or 2) the number of iteration exceeds 100. We found empirically that this leads to sufficiently precise estimates, and that almost in all experiments the algorithm converges before reaching 100 iterations. 
 
-### Results files
-If HEELS runs successfully, you will see a new file in the specified output directory `[TAG].txt`, which contains the estimates of the variance components. One can use the estimates of genetic variance ($\sigma_g^2$) and residual variance ($\sigma_e^2$) to back out SNP-heritability as $\sigma_g^2 / (\sigma_g^2 + \sigma_e^2)$. The first column corresponds to an index value (specified by `--pheno_index`) which is useful for simulation studies. 
 
-If the `--calc_var` flag is specified, HEELS will also compute the standard error of the estimates and save them in the `[TAG]_se.txt` file. We report both the analytical standard errors on the variance component estimators and the standard error on the heritability estimator. 
