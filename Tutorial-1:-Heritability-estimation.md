@@ -37,7 +37,7 @@ CHR	BP	Predictor	A1	A2	n	Z	pval
 ```
 
 
-* The software takes in the empirical LD matrix stored in the `.npz` format. To align the summary statistics with the LD information, `HEELS` requires a separate whitespace-delimited file to annotation the SNPs included in the LD computation. Currently, we use the `.bim` file to identify overlaps between the SNPs with LD information and the SNPs present in the summary statistics. Other file formats are also allowed, as long as the following columns are present: CHR, BP and SNP.
+* The software takes in the empirical LD matrix stored in the `.npz` format. To align the summary statistics with the LD information, `HEELS` requires a separate whitespace-delimited file to annotation the SNPs included in the LD computation. Currently, we use the `.bim` file to identify overlaps between the SNPs with LD information and the SNPs present in the summary statistics. Other file formats are also allowed, as long as the following columns are present: CHR, BP and SNP. (**Note:** The LD files are too large to be uploaded to the github repository, so `./data/ukb_332k_chr22_LD.npz` is available now. We are trying to figure out the best way to share the LD matrices. Please email me at hui_li@g.harvard.edu if you need it for testing or analyses.)
 
 We demonstrate the use of `HEELS` with the simulated GWAS summary statistics based on the genotypic data of unrelated White-British individuals in the UK Biobank (N=332,340). We adopted an infinitesimal model to generate the phenotypes, and assumed that all markers contribute to the genetic variance equally. The total heritability is set to 0.25. 
 
