@@ -1,6 +1,6 @@
 ## Introduction
 
-This tutorial will walk through a simple example of estimating local heritability using `HEELS` from the command line. It is meant to provide a basic introduction to the main functionality of `HEELS`, which is variance component and heritability estimation. We explain how to solve for low-dimensional representation of the empirical LD in another tutorial. Before you begin, it would be helpful take a look at the `HEELS`'s available options by navigating to its directory and entering the following in the command line:
+This tutorial will walk through a simple example of estimating local heritability using `HEELS` from the command line. It is meant to provide a basic introduction to the main functionality of `HEELS`, which is variance component and heritability estimation. We explain how to solve for low-dimensional representation of the empirical LD in the [LD decomposition tutorial](https://github.com/huilisabrina/HEELS/wiki/Tutorial-2:-Low-dimensional-representation-of-the-empirical-LD). Before you begin, it would be helpful take a look at the `HEELS`'s available options by navigating to its directory and entering the following in the command line:
 
 ```
 python run_HEELS.py -h
