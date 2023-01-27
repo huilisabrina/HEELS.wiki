@@ -1,4 +1,8 @@
-In this tutorial, we will illustrate with examples how to use the HEELS functions to approximate the empirical LD matrix ("LD") using a "Banded + LR" structure. The motivation behind our proposed "Banded + LR" structure is twofold. On one hand, because the correlations between two genetic markers are typically induced by physical proximity, the vast majority of the non-zero elements of LD matrix lie on the central band. On the other hand, we want to retain the in-sample correlation structure outside of the central band as oftentimes there are appreciable non-zero off-central-band elements in finite samples. We adopt an optimization approach to solve for the best low-dimensional representation of the LD, minimizing $||\mathbf{R} - \tilde{\mathbf{R}}||_F^2$, where $\tilde{\mathbf{R}}$ is the approximating matrix, which can take on different forms depending on the strategies. 
+In this tutorial, we will illustrate with examples how to use the HEELS functions to approximate the empirical LD matrix ("LD") using a "Banded + LR" structure. The motivation behind our proposed "Banded + LR" structure is twofold. On one hand, because the correlations between two genetic markers are typically induced by physical proximity, the vast majority of the non-zero elements of LD matrix lie on the central band. On the other hand, we want to retain the in-sample correlation structure outside of the central band as oftentimes there are appreciable non-zero off-central-band elements in finite samples. 
+
+## Options for the low-dimensional representation
+
+We adopt an optimization approach to solve for the best low-dimensional representation of the LD, minimizing $||\mathbf{R} - \tilde{\mathbf{R}}||_F^2$, where $\tilde{\mathbf{R}}$ is the approximating matrix, which can take on different forms depending on the strategies. 
 
 
 | Name of the strategy |                           Form of the approximation                          | Property of the approximation | Estimation procedure                                                                                                                                                                                                                                                                                               |
@@ -30,18 +34,24 @@ python run_HEELS.py \
     --not_run_heels \
     --stream-stdout
 ```
-Below are the descriptions of each of the flags we specified above.
-* --LD_approx_method: This flag should be used to specify the strategy we want to use for decomposing the LD matrix. Here we've chosen the `seq_band_lr` strategy, but any of the strategies listed in the table above can be specified. The choice of the strategy can affect the performance of the heritability estimates and runtime of the algorithm. Based on the simulation results, we recommend using the `PSD_band_lr` strategy, as it is least sensitive to changes in hyperparameter values, significantly reduces the runtime of HEELS estimation, and produces heritability estimates that are minimally biased. Please refer to our paper for more details. 
-* --LD_approx_mode: The value for this flag can be either `manual` or `auto`. 
+Below are the descriptions of the flags specific to LD decomposition. We explain the rest of the options in the [basic tutorial](https://github.com/huilisabrina/HEELS/wiki/Tutorial-1:-Heritability-estimation) for running HEELS.
+* --LD_approx_method: This flag should be used to specify the strategy we want to use for decomposing the LD matrix. Here we've chosen the `seq_band_lr` strategy as an example, but any of the strategies listed in the table above can be specified alternatively. The choice of the strategy can affect both the performance of the heritability estimator and the runtime (both of the decomposition and of heritability estimation). Based on the simulation results, we recommend using the `PSD_band_lr` strategy as the default, as it is least sensitive to changes in hyperparameter values, significantly reduces the runtime of HEELS estimation, and produces heritability estimates that are minimally biased. Please refer to our paper for more details. 
 
+* --LD_approx_mode: The value for this flag can be either `manual` or `auto`. If it is set to `manual`, HEELS will perform a one-time LD decomposition using the pre-specified values of bandwidth (b) and number of low-rank factors (r); if it is set to `auto`, HEELS will tune the hyperparameters via cross-validation (CV), using the specified CV metric and find the optimal decomposition. Note that the hyperparameter selection procedure can be quite internsive computationally, although we have employed various techniques to improve its efficiency (please see our preprint for more details).
 
-## Options for the low-dimensional representation
+* --LD_approx_B: When the approximation mode is `manual`, this flag specifies the bandwidth of the banded matrix used to approximate the LD. When the approximation mode is `auto`, the value input to this flag serves as the starting value of b for hyperparameter tuning. 
 
-## Hyperparameter tuning algorithm
+* --LD_approx_R: When the approximation mode is `manual`, this flag specifies the number of factors used in the low-rank component of the approximation. When the approximation mode is `auto`, the value input to this flag serves as the starting value of r for hyperparameter tuning. 
+
+* --not_run_heels: This flag, when specified, stops the program as soon as LD composition has been performed and the approximation has been saved. In general, when LD approximation is desired, we recommend decomposing the LD and estimating the heritability in two separate steps. 
+
+### Results files
+
+### Log file
 
 ## Running HEELS with the low-dimensional approximations of LD 
 
-Other things to note in this tutorial:
-* Provide advice on memory and computational cost for doing the decomposition. 
-* Explain the output files and key estimates from the decomposition.
-* Highlight the computational efficiency of running HEELS with the low-dimensional representations
+### Computational efficiency
+
+## Hyperparameter tuning algorithm
+
