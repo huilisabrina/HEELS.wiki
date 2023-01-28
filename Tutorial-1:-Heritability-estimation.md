@@ -73,7 +73,7 @@ Below are the descriptions of each of the flags we specified above.
 
 ### `HEELS` output
 
-Letting `[TAG]` and `[DIR]` denote the components of the `--out` option above, running `HEELS` should have produced four files in your current directory:
+Letting `[TAG]` denote the prefix of the filepath specified in the `--output_fp` option above, `run_HEELS.py` should have produced four files in your current directory:
 
 * `[TAG].log` timestamps the different steps taken by `run_HEELS.py`. It will also record the errors in case the program does not run successfully. 
 * `[TAG].txt` stores the estimated variance components.
