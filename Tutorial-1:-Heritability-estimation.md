@@ -38,7 +38,7 @@ CHR	BP	Predictor	A1	A2	n	Z	pval
 
 Below, we demonstrate the use of `HEELS` with a set of simulated GWAS summary statistics based on the genotypic data of unrelated White-British individuals in the UK Biobank (N=332,340). We adopted an infinitesimal model to generate the phenotypes, and assumed that all markers contribute to the genetic variance equally. The total heritability is set to 0.25. 
 
-(**Note:** Currently, our LD matrices are too large to be uploaded to the github repository, _i.e._, the file `./data/ukb_332k_chr22_LD.npz` is not available now. We will figure out the best way to share the LD matrices. Please email me at hui_li@g.harvard.edu if you need it for testing or analyses.)
+(**Note:** Currently, our LD matrices are too large to be uploaded to the github repository, _i.e._, the file `./data/ukb_332k_chr22_LD.npz` is not available now. We plan to release the test datasets on Zenodo. In the meantime, please email me at hui_li@g.harvard.edu if you need it for testing or analyses.)
 
 ## Heritability estimation using `HEELS`
 
