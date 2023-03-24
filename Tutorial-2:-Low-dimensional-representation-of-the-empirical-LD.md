@@ -15,7 +15,7 @@ We adopt an optimization approach to solve for the best low-dimensional represen
 
 
 
-******Note******: In our paper, we also discuss discussed approximating the LD using a spiked covariance matrix (see Table 2 of our paper). However, based on the simulation results, we determined that approximations based on spiked covariance models do not work well. Hence, we only include the "Banded + LR" structures in the tutorial here. Functions related to the spiked covariance approximation of the LD ___are ___available in our package however, but they will not be as constantly maintained. If you'd like to use those options, feel free to use them in the package or contact me at hui_li@g.harvard.edu.
+******Note******: In our paper, we also discuss discussed approximating the LD using a spiked covariance matrix (see Table 2 of our paper). However, based on the simulation results, we determined that approximations based on spiked covariance models do not work well. Hence, we only include the "Banded + LR" structures in the tutorial here. Functions related to the spiked covariance approximation of the LD are available in our package however, but they will not be as constantly maintained. If you'd like to use those options, feel free to use them in the package or contact me at hui_li@g.harvard.edu.
 
 ## Running the decomposition
 We will still call the main script `run_HEELS.py` in the command line to compute the low-dimensional representation of LD. A simple example with a relatively minimal set of options looks like the following, which is included in the sample script `lowdim_decomp.sh`. 
